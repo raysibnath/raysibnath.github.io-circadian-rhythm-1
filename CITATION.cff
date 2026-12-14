@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Circadian Hormone Atlas"
+type: software
+version: "3.2"
+date-released: "2026-11-25"
+authors:
+  - family-names: "Ray"
+    given-names: "Sibnath"
+    email: "ray.sibnath@gmail.com"
+repository-code: "https://github.com/YOUR-GITHUB-USERNAME/circadian-hormone-atlas"
+url: "https://YOUR-GITHUB-USERNAME.github.io/circadian-hormone-atlas/"
+abstract: "Free single-file web app showing 24-hour rhythms of 43 hormones by gland, age and sex, with evidence labels for every range, health effect, interaction link and curve timing."

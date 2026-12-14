@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Circadian Hormone Atlas</title>
+<meta name="description" content="Free interactive guide to 40+ hormones: 24-hour rhythms by age and sex, typical ranges, health effects and a hormone interaction map. By Sibnath Ray, PhD.">
+<meta name="author" content="Sibnath Ray, PhD">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Circadian Hormone Atlas">
+<meta property="og:description" content="Explore 40+ hormones by gland: 24-hour rhythms by age and sex, health effects and an interactive hormone map. Free, no sign-in on the hosted version.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Circadian Hormone Atlas">
+<meta name="twitter:description" content="Explore 40+ hormones by gland: 24-hour rhythms by age and sex, health effects and an interactive hormone map.">
+<style>
+:root{--bg:#fff;--fg:#1b1b1a;--muted:#6b6a65;--card:#f4f3ef;--line:#d8d6cf;--acc:#2a78d6;--accbg:#e6f0fb;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1c1a;--fg:#ecebe6;--muted:#a2a098;--card:#2a2a27;--line:#3e3d39;--acc:#6aa8f0;--accbg:#1f3047;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c1c1a;--fg:#ecebe6;--muted:#a2a098;--card:#2a2a27;--line:#3e3d39;--acc:#6aa8f0;--accbg:#1f3047;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+#app{max-width:720px;margin:0 auto;padding:0 14px 80px}
+header{padding:18px 0 8px}
+h1{font-size:21px;margin:0 0 2px;font-weight:600}
+.sub{font-size:13px;color:var(--muted)}
+nav{position:sticky;top:0;background:var(--bg);display:grid;grid-template-columns:repeat(6,1fr);gap:5px;padding:8px 0;border-bottom:1px solid var(--line);z-index:5;top:env(safe-area-inset-top,0px)}nav button{font-size:12px;padding:8px 2px}
+button,select,input{font:inherit;color:var(--fg)}
+button{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 6px;font-size:13px;cursor:pointer}
+button[aria-pressed=true],nav button[aria-selected=true]{background:var(--accbg);border-color:var(--acc);color:var(--acc)}
+select,input[type=search]{width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:14px}
+section{padding-top:14px}
+.seg{display:grid;gap:8px;margin-bottom:10px}
+.seg.c2{grid-template-columns:repeat(2,1fr)}.seg.c4{grid-template-columns:repeat(2,1fr)}
+.gland{background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.gland h3{margin:0;font-size:15px}.gland p{margin:2px 0 8px;font-size:12px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:13px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:6px 0}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.ln{display:inline-block;width:20px;border-top:2px solid}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+.mc{background:var(--card);border-radius:10px;padding:10px 12px}
+.mc small{display:block;color:var(--muted);font-size:12px}.mc b{font-weight:600;font-size:14px;line-height:1.4}
+.note{font-size:13px;color:var(--muted)}
+.badge{display:inline-block;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid currentColor}
+.row{display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:12px}
+.track{position:relative;height:16px;background:linear-gradient(90deg,rgba(128,128,128,.15) 25%,transparent 25%,transparent 91.6%,rgba(128,128,128,.15) 91.6%);border-radius:4px}
+.mk{position:absolute;top:2px;width:12px;height:12px;margin-left:-6px}
+.mkF{background:#eb6834;border-radius:50%}.mkM{background:#2a78d6;transform:rotate(45deg) scale(.8)}
+.ax{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:4px 0 0 118px}
+ol.refs{padding-left:20px;font-size:12px;color:var(--muted)}ol.refs li{margin-bottom:4px}
+h2{font-size:16px;margin:16px 0 6px}
+.info3{display:grid;gap:8px;margin:10px 0}.info3 .mc b{font-weight:500;font-size:13px}.lk{display:flex;gap:6px;margin:8px 0}.lk input{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px;font-size:12px}
+.mpd{background:var(--card);border-radius:12px;padding:10px 12px;font-size:13px;margin-top:8px}.mpd p{margin:4px 0}.nd{cursor:pointer}
+svg text{font-size:12px}.badge,.ax{font-size:12px}.nd:focus{outline:none}.nd:focus circle{stroke:var(--fg);stroke-width:2}.row:focus,.chip:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+<h1>Circadian Hormone Atlas</h1>
+<div class="sub" id="sub"></div>
+<div class="sub" style="margin-top:4px">By Sibnath Ray, PhD, Independent Researcher · <a href="mailto:ray.sibnath@gmail.com" style="color:var(--acc)">ray.sibnath@gmail.com</a></div>
+<div class="mpd" style="margin:8px 0 0;font-size:12px"><b>Final version 3.2 · Illustrative model.</b> Curves are fitted shapes, not measured data. Thirty-one reference ranges are now sourced to published laboratory or peer-reviewed references; the rest are flagged as unsourced. Not medical advice.</div>
+</header>
+<nav role="tablist">
+<button role="tab" data-tab="glands" aria-selected="true">Glands</button>
+<button role="tab" data-tab="chart" aria-selected="false">Chart</button>
+<button role="tab" data-tab="map" aria-selected="false">Map</button>
+<button role="tab" data-tab="cycle" aria-selected="false">Cycle</button>
+<button role="tab" data-tab="clock" aria-selected="false">Clock</button>
+<button role="tab" data-tab="about" aria-selected="false">About</button>
+</nav>
+
+<section id="v-glands">
+<input type="search" id="q" placeholder="Search a hormone or gland" aria-label="Search">
+<div class="legend" style="margin-top:10px"><span><i class="dot" style="background:#1d9e75"></i>Strong</span><span><i class="dot" style="background:#d4a017"></i>Moderate</span><span><i class="dot" style="background:#d96c3b"></i>Limited</span><span><i class="dot" style="background:#8a8984"></i>Not verified</span><span><i class="dot" style="background:transparent;border:1px dashed #8a8984"></i>No clear 24-hour rhythm</span></div>
+<div id="glands"></div>
+</section>
+
+<section id="v-chart" hidden>
+<select id="sel" aria-label="Choose hormone"></select>
+<div id="ctl">
+<div class="seg c2" id="mode" style="margin-top:10px">
+<button data-mode="age" aria-pressed="true">By age group</button>
+<button data-mode="cmp" aria-pressed="false">Compare ages</button>
+</div>
+<div class="seg c4" id="ages"></div>
+<div class="seg c2" id="sexes" hidden>
+<button data-sex="F" aria-pressed="true">Female</button>
+<button data-sex="M" aria-pressed="false">Male</button>
+</div>
+</div>
+<div id="info"></div>
+<div id="chartbox">
+<div class="legend" id="lg"></div>
+<div id="svgwrap"></div>
+<div class="note" id="readout" style="min-height:22px;margin:4px 0 0">Tap or drag on the chart to read values.</div>
+<div class="cards"><div class="mc"><small>Peak time</small><b id="pt"></b></div><div class="mc"><small>Peak level (% of reference)</small><b id="pl"></b></div></div>
+</div>
+<p class="note" id="note"></p>
+<div id="hrefs"></div>
+</section>
+
+<section id="v-map" hidden>
+<p class="note" style="margin:0 0 6px">Tap a hormone to see what it stimulates and inhibits. Arrows run from the hormone that acts to its target.</p>
+<div class="legend"><span><i class="ln" style="border-color:#1d9e75"></i>Stimulates</span><span><i class="ln" style="border-color:#d96c3b;border-top-style:dashed"></i>Inhibits or opposes</span></div>
+<div id="mapwrap"></div><div id="mapd" class="mpd">Select a hormone on the ring.</div>
+</section>
+<section id="v-cycle" hidden>
+<p class="note" style="margin:0 0 8px">Reproductive hormones are driven by the menstrual cycle and menopause, not the 24-hour clock. Bars show published adult reference ranges for each stage. They are ranges, not day-by-day curves.</p>
+<div class="seg c4" id="cyb"></div><div id="cyr"></div><p class="note" id="cyt"></p>
+<p class="note">Source: Mayo Clinic Laboratories test catalog, adult intervals, checked 25 Nov 2026. Ranges vary by lab and assay. Learning only, not medical advice.</p>
+</section>
+<section id="v-clock" hidden>
+<div class="seg c4" id="ages2"></div>
+<div class="legend"><span><i class="dot" style="background:#eb6834"></i>Female peak</span><span><i class="dot" style="background:#2a78d6;border-radius:2px;transform:rotate(45deg) scale(.8)"></i>Male peak</span><span>Shaded = night (22:00–06:00)</span></div>
+<div id="clock"></div>
+<div class="ax"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+<p class="note">Sorted by the female peak time. Tap a row to open its chart.</p>
+</section>
+
+<section id="v-about" hidden>
+<h2>Author</h2>
+<p class="note"><b>Sibnath Ray, PhD</b>, Independent Researcher<br><a href="mailto:ray.sibnath@gmail.com" style="color:var(--acc)">ray.sibnath@gmail.com</a><br>Free educational tool. Feedback and corrections are welcome by email.</p>
+<h2>How to read this app</h2>
+<p class="note">Each curve shows the 24-hour shape of one hormone as a percentage of that hormone’s reference peak. Peak times and the direction of age and sex trends follow the literature. Levels are illustrative, not measured values, and are not reference ranges. Pulsatile hormones are drawn smooth. Where no direct age or sex data exist, the curves are assumptions.</p>
+<p class="note">Age groups: child 6–12, young adult 20–35, middle age 45–60, older 70+. Infancy, adolescence, pregnancy and shift work are not covered. Female sex hormones depend mainly on the menstrual cycle, which this app does not model. This is an educational tool, not medical advice.</p>
+<h2>Version and verification</h2><p class="note">Final version 3.2, 25 November 2026. Thirty-one reference ranges were checked against published sources: ACTH, cortisol, TSH, free T3, free T4, LH, FSH, estradiol, progesterone, prolactin, parathyroid hormone, insulin, aldosterone, renin, IGF-1, DHEA-S, SHBG, growth hormone, erythropoietin, calcitriol, epinephrine, norepinephrine, dopamine, calcitonin, glucagon and BNP (Mayo Clinic Laboratories test catalog, adult intervals), plus vasopressin and leptin (Labcorp), osteocalcin (Quest Diagnostics) and orexin (CSF; ICSD-3 diagnostic criteria) and testosterone (Travison et al., J Clin Endocrinol Metab 2017, doi:10.1210/jc.2016-2935, for men; Labcorp reference table for women). Earlier values for several of these were corrected. All other ranges are marked as not yet sourced.</p><p class="note">Ranges vary by laboratory, assay, age, sex, posture, time of day and pregnancy. They are for learning only, not for diagnosing yourself or changing treatment. Speak to a clinician about any result.</p><p class="note">Curves are an illustrative model fitted to published peak times and trends, not plotted measurements. Hormones with no sex-specific data found (insulin, erythropoietin) show one line for both sexes.</p><p class="note">Health-effect text was checked against expert sources for cortisol, growth hormone, prolactin, TSH, insulin, parathyroid hormone, testosterone, aldosterone, epinephrine, progesterone, LH, FSH, ACTH, vasopressin, oxytocin, leptin, ghrelin, estradiol, glucagon, melatonin, free T4, free T3, calcitonin, erythropoietin, renin, IGF-1, DHEA-S, norepinephrine, BNP, orexin, SHBG, calcitriol, GLP-1, PYY, CCK and CRH only; the rest are general summaries. Further reading: <a href="https://www.yourhormones.info/explore/" target="_blank" rel="noopener" style="color:var(--acc)">You and Your Hormones</a> (Society for Endocrinology) and <a href="https://medlineplus.gov/hormones.html" target="_blank" rel="noopener" style="color:var(--acc)">MedlinePlus: Hormones</a>.</p><p class="note">Interaction map: 28 of 39 links are tied to a source and 11 are marked not yet referenced. One link I had drawn, ACTH raising aldosterone, was removed because sources say angiotensin II and potassium are the main drivers.</p><p class="note">Curve timing: peak times were checked against published sources for 16 hormones (cortisol, ACTH, testosterone, growth hormone, prolactin, TSH, free T3, aldosterone, renin, vasopressin, ghrelin, leptin, adiponectin, insulin, melatonin and osteocalcin). Parathyroid hormone has a confirmed bimodal rhythm that the single-peak curve only simplifies. TSH was briefly moved to 23:00 on the basis of a textbook chapter and then restored to 01:00–02:00 after a peer-reviewed review (Gamble et al. 2014, citing Russell et al. 2008) gave that peak; sources differ in emphasis, and the app notes the early-evening rise. Age and sex differences are illustrative throughout.</p><h2>Known limits of this version</h2><p class="note">The curves are smooth fitted shapes, not measured profiles, and age and sex differences are illustrative throughout. Not yet sourced: 12 reference ranges, 7 health-effect texts, 11 map links and 14 curve timings; each is flagged on its page. Reproductive hormones follow the menstrual cycle and menopause, so they appear only as ranges by stage. Infancy, adolescence, pregnancy and shift work are not covered. This is an educational tool and has not been reviewed by a clinician. It is not medical advice.</p><h2>Evidence labels</h2>
+<p class="note"><b>Strong</b>: well-established rhythm, widely replicated (not re-checked line by line). <b>Moderate</b>: replicated, with inconsistency in timing or protocol. <b>Limited</b>: sparse or conflicting human data; curves are placeholders. <b>Not verified</b>: shape from general knowledge, not checked against primary sources.</p>
+<h2>Data</h2>
+<button id="csv" style="width:100%">Download all curves as CSV</button>
+<button id="evcsv" style="width:100%;margin-top:8px">Download evidence table (CSV)</button>
+<button id="edcsv" style="width:100%;margin-top:8px">Download map links (CSV)</button>
+<h2>Literature checked</h2>
+<p class="note">Abstracts and snippets only, not full texts. Some author lists and page ranges could not be confirmed. Verify before citing.</p>
+<ol class="refs" id="refs"></ol>
+</section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const AGES=['Child 6–12','Young adult 20–35','Middle age 45–60','Older 70+'];
+const AS=['Child','Young','Middle','Older'];
+const ACOL=['#1d9e75','#2a78d6','#eb6834','#9a6fd1'];
+const EVN={S:'Strong evidence',M:'Moderate evidence',L:'Limited evidence',U:'Not verified',N:'No clear 24-h rhythm'};
+const EVC={S:'#1d9e75',M:'#d4a017',L:'#d96c3b',U:'#8a8984',N:'#8a8984'};
+const REFS=[
+'Sinha MK et al. Nocturnal rise of leptin in lean, obese, and NIDDM subjects. J Clin Invest 1996;97:1344. doi:10.1172/JCI118551',
+'Schoeller DA et al. Entrainment of the diurnal rhythm of plasma leptin to meal timing. J Clin Invest 1997;100:1882. doi:10.1172/JCI119717',
+'Shea SA et al. Independent circadian and sleep/wake regulation of adipokines and glucose in humans. J Clin Endocrinol Metab 2005;90:2537. doi:10.1210/jc.2004-2232',
+'Scheer FAJL et al. Adverse metabolic and cardiovascular consequences of circadian misalignment. PNAS 2009;106:4453. doi:10.1073/pnas.0808180106',
+'Saad MF et al. Sexual dimorphism in plasma leptin concentration. J Clin Endocrinol Metab 1997;82:579. doi:10.1210/jcem.82.2.3739',
+'Saad MF et al. Diurnal and ultradian rhythmicity of plasma leptin: effects of gender and adiposity. J Clin Endocrinol Metab 1998;83:453',
+'Licinio J et al. Sex differences in circulating human leptin pulse amplitude. J Clin Endocrinol Metab 1998;83:4140. doi:10.1210/jcem.83.11.5291',
+'Blum WF et al. Plasma leptin levels in healthy children and adolescents. J Clin Endocrinol Metab 1997 (pages not confirmed)',
+'Serum leptin levels in normal children: relationship to age, gender, BMI, pituitary-gonadal hormones, and pubertal stage. J Clin Endocrinol Metab 1997;82:2849. doi:10.1210/jcem.82.9.4235 (authors not confirmed)',
+'Spiegel K et al. Sleep curtailment in healthy young men is associated with decreased leptin levels. Ann Intern Med 2004;141:846. doi:10.7326/0003-4819-141-11-200412070-00008',
+'Taheri S et al. Short sleep duration is associated with reduced leptin, elevated ghrelin, and increased BMI. PLoS Med 2004;1:e62. doi:10.1371/journal.pmed.0010062',
+'Wirz-Justice A et al. Diurnal and seasonal variations in human platelet serotonin. J Neural Transm 1977;41:7. doi:10.1007/BF01252961',
+'Zeitzer JM et al. Locomotor-dependent and -independent components to hypocretin-1 (orexin A) regulation in sleep-wake consolidating monkeys. PMID 15107479',
+'Begliuomini S et al. Plasma BDNF daily variations in men: correlation with cortisol circadian rhythm. J Endocrinol 2008;197:429. doi:10.1677/JOE-07-0376',
+'Ehrhardt M et al. Circadian rhythm of brain-derived neurotrophic factor in serum and plasma. Exp Physiol 2024. doi:10.1113/EP091671',
+'Zilstorff DB et al. Secretion of glucagon, GLP-1 and GIP may be affected by circadian rhythm in healthy males. BMC Endocr Disord 2024. doi:10.1186/s12902-024-01566-9',
+'Gil-Lozano M et al. Short-term sleep deprivation with nocturnal light exposure alters time-dependent GLP-1 and insulin secretion in male volunteers. Am J Physiol Endocrinol Metab 2016;310:E41. doi:10.1152/ajpendo.00298.2015',
+'Van Cauter E et al. Modulation of glucose regulation and insulin secretion by circadian rhythmicity and sleep. J Clin Invest 1991;88:934. doi:10.1172/JCI115396',
+'Gavrila A et al. Diurnal and ultradian dynamics of serum adiponectin in healthy men. J Clin Endocrinol Metab 2003;88:2838. doi:10.1210/jc.2002-021721',
+'Scheer FAJL et al. Day/night variations of HMW adiponectin and lipocalin-2 in healthy men under fed and fasted conditions. PMID 20703446',
+'Morris CJ et al. Endogenous circadian system and circadian misalignment impact glucose tolerance via separate mechanisms in humans. PNAS 2015;112:E2225. doi:10.1073/pnas.1418955112',
+'Qian J et al. Differential effects of the circadian system and circadian misalignment on insulin sensitivity and insulin secretion in humans. PMC6167165',
+'Boden G et al. Evidence for a circadian rhythm of insulin secretion. Am J Physiol 1996;271:E246. doi:10.1152/ajpendo.1996.271.2.E246',
+'Zimmet PZ et al. Diurnal variation in glucose tolerance: associated changes in plasma insulin, growth hormone, and NEFA. BMJ 1974. PMID 4817159',
+'Pisu E et al. Diurnal variations in insulin secretion and insulin sensitivity in aged subjects. Acta Diabetol Lat 1980;17:153. doi:10.1007/BF02580997',
+'Martins D et al. Salivary and plasmatic oxytocin are not reliable trait markers of the physiology of the oxytocin system in humans. eLife, article 62456',
+'Teixeira de Almeida M et al. Circadian variation of salivary oxytocin in young adult women. Psychophysiology 2025;62(9):e70139. doi:10.1111/psyp.70139',
+'Van Cauter E et al. Circadian modulation of glucose and insulin responses to meals. Am J Physiol 1992;262:E467',
+'Effects of aging on glucose regulation during wakefulness and sleep. PMID 8572190',
+'Metabolic state switches between morning and evening in association with circadian clock in people without diabetes. PMID 35429128'
+];
+function R(n,g,fn,k,ev,h,pf,pm,r,note,refs,rf,rm){return {n,g,fn,k,ev,h,pf,pm,r,note,refs:refs||[],rf,rm,flat:false};}
+function Fl(n,g,fn,note){return {n,g,fn,note,flat:true,ev:'N',refs:[]};}
+const GL=[
+['Hypothalamus','Brain control centre linking the nervous and endocrine systems.'],
+['Anterior pituitary','Master gland that releases hormones controlling other glands.'],
+['Pineal gland','Makes melatonin under control of the body clock.'],
+['Thyroid','Sets metabolic rate.'],
+['Parathyroid','Small glands that regulate blood calcium.'],
+['Adrenal glands','Cortex makes steroids; medulla makes catecholamines.'],
+['Pancreas','Islet cells regulate blood glucose.'],
+['Gonads','Testes and ovaries make sex steroids.'],
+['Adipose tissue','Fat acting as an endocrine organ.'],
+['Gut','Releases appetite and incretin hormones; most serotonin is made here.'],
+['Kidney','Makes renin, erythropoietin and active vitamin D.'],
+['Bone','Releases osteocalcin.'],
+['Liver','Makes IGF-1 and binding proteins.'],
+['Heart','Releases natriuretic peptides.'],
+['Brain (neuro-hormones)','Dopamine and growth factors acting in the nervous system.']
+];
+const H=[
+R('CRH','Hypothalamus','Hypothalamic signal that drives ACTH release.',1.4,'U',7,[85,98,92,85],[85,100,95,88],[.4,.35,.4,.5],'Plasma CRH mostly reflects non-hypothalamic sources, so this shape is inferred from ACTH.'),
+R('Vasopressin (ADH)','Hypothalamus','Conserves water by concentrating urine.',1.5,'U',4,[100,100,85,65],[100,100,85,60],[.45,.4,.5,.6],'Rises overnight to concentrate urine. The night rise weakens with age, which contributes to night-time urination.'),
+R('Oxytocin','Hypothalamus','Birth, lactation and social bonding.',.8,'L',12,[70,100,90,75],[70,65,60,55],.92,'No robust 24-hour rhythm in hourly human studies; pulsatile and context-driven, and assays are poorly reproducible. Flat placeholder; age and sex levels are assumptions. Reference: young-adult female.',[25,26]),
+R('Orexin-A (hypocretin)','Hypothalamus','Promotes wakefulness and appetite.',1,'L',3,[110,100,90,75],[108,100,92,78],.75,'Human lumbar CSF peaks during the sleep period, while primate data show an end-of-day peak. Conflicting, so this is a low-confidence placeholder. Age trend is assumed.',[12]),
+R('ACTH','Anterior pituitary','Stimulates cortisol release from the adrenal cortex.',1.6,'S',7,[85,98,92,85],[85,100,95,88],[.18,.12,.16,.28],'Peaks just before waking and drives the cortisol rise. The rhythm flattens with age.'),
+R('Growth hormone','Anterior pituitary','Drives growth and tissue repair; stimulates IGF-1.',3,'S',[0,0,0,.5],[130,150,70,40],[120,100,45,25],.05,'Largest pulse soon after sleep onset. Women average higher; output falls steadily with age. Reference: young-adult male peak.'),
+R('TSH','Anterior pituitary','Stimulates the thyroid to make T3 and T4.',2,'S',[1,2,2,2],[125,105,100,85],[120,100,95,78],[.4,.38,.4,.45],'Rises in the evening, peaks in the early night, lowest in the afternoon. The night surge is blunted in older adults.'),
+R('Prolactin','Anterior pituitary','Milk production; also affects immunity and metabolism.',1.8,'S',[3,4,4,4],[60,100,80,55],[55,65,55,48],.31,'Sleep-related rise peaking before dawn. Higher in women and falls after menopause. Reference: young-adult female peak.'),
+R('LH','Anterior pituitary','Triggers sex-steroid production and ovulation.',1,'M',[2,8,8,8],[10,55,50,220],[10,100,105,140],[.4,.8,.8,.85],'Shallow adult rhythm. Rises during sleep at puberty. Women\u2019s mid-cycle surge is not shown; postmenopausal levels are far higher. Reference: young-adult male peak.'),
+R('Beta-endorphin','Anterior pituitary','Endogenous opioid involved in stress and pain.',1.6,'M',8,[90,98,95,85],[90,100,95,88],[.25,.2,.25,.3],'Co-released with ACTH from POMC, so it follows the cortisol rhythm. Falls slightly with age.'),
+Fl('FSH','Anterior pituitary','Drives follicle and sperm development.','No meaningful 24-hour rhythm. Levels are governed by the menstrual cycle and by age, and rise sharply after menopause. Not re-verified.'),
+R('Melatonin','Pineal gland','Signals biological night and times sleep.',2.2,'S',[2,3,3,2.5],[160,105,80,55],[155,100,72,48],.03,'Night-time hormone, highest in childhood and falling steeply with age. The peak shifts earlier in older adults. Sex differences are small.'),
+R('Free T3','Thyroid','Active thyroid hormone setting metabolic rate.',1,'U',23,[105,100,95,85],[106,101,96,87],.85,'Very shallow evening-to-night rise following TSH. Slightly lower in older adults.'),
+Fl('Free T4','Thyroid','Main circulating thyroid hormone.','Minimal 24-hour variation. Not re-verified.'),
+Fl('Calcitonin','Thyroid','Lowers blood calcium (minor role in adults).','No well-established 24-hour rhythm. Not re-verified.'),
+R('Parathyroid hormone','Parathyroid','Raises blood calcium.',1.3,'U',2,[90,100,115,135],[88,100,112,130],.65,'Higher at night, lowest in late morning. Baseline PTH rises with age.'),
+R('Cortisol','Adrenal glands','Stress and metabolic hormone; raises glucose and shapes daily energy.',1.6,'S',[8,8,7.5,7],[85,98,92,82],[83,100,95,85],[.18,.12,.17,.3],'Peaks soon after waking, lowest near midnight. Flattens with age. A 30–45 minute awakening surge is not resolved here. Sex differences are small.'),
+R('DHEA (unconjugated)','Adrenal glands','Adrenal androgen precursor.',1.6,'U',8,[28,100,50,20],[30,115,60,25],[.25,.2,.25,.3],'Follows the ACTH-cortisol rhythm. Falls steeply with age; DHEA-S itself is nearly flat. Reference: young-adult female peak.'),
+Fl('DHEA-S','Adrenal glands','Stable storage form of DHEA.','Nearly flat across the day. Falls steeply with age. Not re-verified.'),
+R('Aldosterone','Adrenal glands','Retains sodium and regulates blood pressure.',1.4,'S',8,[120,95,78,55],[125,100,80,58],[.25,.26,.28,.33],'Morning peak, night-time trough. Overall level declines with age alongside renin.'),
+R('Epinephrine','Adrenal glands','Fight-or-flight hormone from the adrenal medulla.',1.2,'M',11,[90,100,95,85],[90,105,100,90],[.4,.32,.36,.42],'Daytime high, lowest at night. Surges with stress and posture are not shown.'),
+R('Norepinephrine','Adrenal glands','Raises alertness, heart rate and blood pressure.',1,'L',12,[85,100,112,122],[85,100,115,125],[.45,.4,.45,.5],'Day\u2013night difference is largely driven by posture and activity; a forced-desynchrony study found no significant circadian rhythm. Resting level drifts up with age.',[3]),
+R('Insulin (\u03b2-cell responsiveness)','Pancreas','Lowers blood glucose and stores energy.',1,'M',8,[95,100,95,85],[95,100,95,85],[.55,.6,.7,.8],'Glucose tolerance and early-phase insulin response are best in the morning and worst in the evening and night. Raw insulin levels follow glucose and meals, so they differ. Older adults show a flatter or absent morning\u2013evening difference (studies conflict). No sex difference in the rhythm is established, so the curves overlap by design.',[17,20,21,22,23,24,27,28,29]),
+R('Glucagon','Pancreas','Raises blood glucose between meals.',.8,'L',18.5,[100,100,105,108],[100,105,110,115],.68,'Significant but shallow rhythm under meal conditions in 24 men (peak about 18:00); cannot be separated from meals. Age and sex differences are assumptions.',[15]),
+R('Testosterone','Gonads','Male sex hormone: muscle, bone, libido.',1,'S',[8,8,8,8.5],[4,8,7,5],[5,100,78,55],.75,'Morning peak with a modest day\u2013night swing in young men, blunted with age. Women and prepubertal children sit far lower. Reference: young-adult male peak.',[],null,[.8,.72,.77,.84]),
+Fl('Estradiol','Gonads','Main estrogen: reproductive cycle, bone, vessels.','Dominated by the menstrual cycle, pregnancy and menopause; weak daily variation. Not modelled. Not re-verified.'),
+Fl('Progesterone','Gonads','Prepares and maintains the uterine lining.','Dominated by the menstrual cycle and pregnancy. Not modelled. Not re-verified.'),
+R('Leptin','Adipose tissue','Fat-derived satiety signal.',1.5,'M',1.3,[45,100,105,95],[30,40,45,50],[.65,.65,.68,.75],'Nocturnal peak, midday trough, driven mainly by meals with a small clock component. Women run higher; relative amplitude is larger in men and shrinks with age. Reference: young-adult female peak.',[0,1,2,3,4,5,6,7,8,9,10],[.65,.65,.68,.75],[.55,.55,.6,.7]),
+R('Adiponectin','Adipose tissue','Fat-derived insulin-sensitising hormone.',.8,'L',16,[90,100,105,105],[85,65,65,65],.8,'Declines at night to an early-morning nadir, out of phase with leptin. Sex and age curves are assumptions. Reference: young-adult female peak.',[18,19]),
+R('Ghrelin','Gut','Hunger hormone released by the stomach.',1.2,'M',2,[130,100,90,85],[120,90,85,85],.6,'Fasting ghrelin rises overnight; real profiles also spike before meals. Higher in women and children.'),
+R('GLP-1','Gut','Incretin that boosts insulin after meals.',.9,'L',17.5,[110,105,105,100],[105,100,98,95],.5,'Under meal conditions peaks around 17:30 in men; other work finds a larger early response to morning meals. Direction contested. Age and sex are assumptions.',[15,16]),
+R('Serotonin (blood)','Gut','Mood, gut motility and platelet function; precursor of melatonin.',.8,'L',8,[120,100,92,85],[118,95,90,85],.85,'Platelet serotonin shows no consistent rhythm across studies; one reports an afternoon minimum with higher morning and evening values. Timing here is unsupported. Most serotonin is gut-derived.',[11]),
+Fl('CCK','Gut','Fat- and protein-triggered satiety and digestion signal.','Meal-driven, not clock-driven. Not re-verified.'),
+Fl('PYY','Gut','Post-meal satiety signal.','Meal-driven, not clock-driven. Not re-verified.'),
+R('Renin','Kidney','Starts the blood-pressure and salt-retention cascade.',1.5,'S',3,[140,90,65,42],[145,100,70,45],.28,'Rises during sleep, peaks in the small hours, lowest in the afternoon. Falls markedly with age.'),
+R('Erythropoietin','Kidney','Stimulates red blood cell production.',1,'U',22,[90,100,105,110],[90,100,105,110],.7,'Higher in the evening and night, lower in the morning. Modest swing; baseline drifts up in older adults.'),
+Fl('Calcitriol (active vitamin D)','Kidney','Raises gut calcium absorption.','No meaningful daily rhythm. Not re-verified.'),
+R('Osteocalcin','Bone','Bone-made hormone linked to glucose and energy metabolism.',1.2,'U',3,[200,100,115,140],[200,100,85,85],.7,'Highest in the small hours and very high in growing children. Women rise again after menopause. Reference: young-adult peak.'),
+Fl('IGF-1','Liver','Mediates growth hormone effects.','Stable across the day; varies over days to weeks with GH, nutrition and age. Not re-verified.'),
+Fl('SHBG','Liver','Binds and transports sex steroids.','No meaningful 24-hour rhythm. Not re-verified.'),
+Fl('ANP / BNP','Heart','Promote salt and water loss, lower blood pressure.','Weak or inconsistent 24-hour variation. Not re-verified.'),
+R('Dopamine','Brain (neuro-hormones)','Reward, movement and inhibition of prolactin.',1,'U',12,[110,100,88,72],[110,100,86,70],.55,'Sparse human data. Striatal dopamine function declines roughly 10% per decade. Rhythm shape is an assumption.'),
+R('BDNF (blood)','Brain (neuro-hormones)','Supports neuron survival and plasticity.',1,'L',9,[115,100,92,82],[115,105,95,85],.65,'Plasma BDNF reported higher in the morning in men, but a 2024 study found no plasma rhythm; serum falls during sleep with inactivity. Contested.',[13,14])
+];
+const INFO={
+'CRH':['Not measured routinely','Weak drive to ACTH and cortisol','Excess drive to cortisol, as in some ectopic tumors'],
+'Vasopressin':['1–5 pg/mL; depends on blood osmolality','Diabetes insipidus: large volumes of dilute urine, thirst','SIADH: water retention, low sodium, confusion'],
+'Oxytocin':['No validated clinical range','Impaired milk let-down; behavioral roles unproven','No recognized excess syndrome; the drug can cause uterine overstimulation'],
+'Orexin-A':['CSF >200 pg/mL; <110 supports narcolepsy type 1','Narcolepsy type 1: sleep attacks, cataplexy','Not an established clinical syndrome'],
+'ACTH':['7–63 pg/mL (morning)','Secondary adrenal insufficiency: fatigue, low blood pressure','Cushing disease (weight gain, bruising) or, in Addison disease, skin darkening'],
+'Growth hormone':['Adult random <5 ng/mL; pulsatile, often undetectable between pulses','Adults: fat gain, low energy, weaker bones. Children: short stature','Acromegaly in adults (larger hands, face, jaw); gigantism in children'],
+'TSH':['0.4–4.0 mIU/L','Usually an overactive thyroid: weight loss, tremor, fast heartbeat','Usually an underactive thyroid: fatigue, weight gain, cold intolerance'],
+'Prolactin':['Men <20 ng/mL; non-pregnant women <25 ng/mL','Failure to produce milk after birth (rare)','Irregular periods, milk discharge, low libido, infertility'],
+'LH':['Men 1.5–9 IU/L; women vary with cycle (mid-cycle surge 20–75+); after menopause >15','Pituitary hypogonadism: low sex hormones, infertility','Gonadal failure, menopause, or PCOS'],
+'Beta-endorphin':['Research use only','No clinical deficiency syndrome','Rises with stress and exercise; no clinical excess syndrome'],
+'Melatonin':['Daytime <10 pg/mL; night peak roughly 40–150 pg/mL','Poor sleep timing, weaker night signal (common with age and night light)','Daytime sleepiness, delayed sleep phase'],
+'Free T3':['2.3–4.2 pg/mL','Hypothyroid features: fatigue, cold, constipation','Thyrotoxicosis: weight loss, tremor, palpitations'],
+'Free T4':['0.8–1.8 ng/dL','Hypothyroidism','Hyperthyroidism'],
+'Calcitonin':['<10 pg/mL','No clinical problem','Raised in medullary thyroid cancer'],
+'Parathyroid hormone':['15–65 pg/mL','Hypoparathyroidism: low calcium, tingling, cramps','Hyperparathyroidism: high calcium, kidney stones, bone loss'],
+'Cortisol':['8 a.m. 6–23 µg/dL; midnight <5 µg/dL','Adrenal insufficiency: fatigue, low blood pressure, low glucose, salt craving','Cushing syndrome: weight gain, bruising, high blood pressure and glucose, mood change'],
+'DHEA':['Unconjugated form not routine; see DHEA-S','Low energy and libido in adrenal failure','Acne, hirsutism, irregular periods (PCOS, adrenal tumors)'],
+'DHEA-S':['Women 65–380 µg/dL; young men 280–640; falls with age','Adrenal insufficiency, aging','PCOS, adrenal tumors, congenital adrenal hyperplasia'],
+'Aldosterone':['Supine 3–16 ng/dL','Salt wasting, low blood pressure, high potassium','Primary aldosteronism: high blood pressure, low potassium'],
+'Epinephrine':['Plasma, supine <60 pg/mL','Blunted response to low glucose','Pheochromocytoma: pounding heart, sweating, headache, hypertension'],
+'Norepinephrine':['Plasma, supine 70–750 pg/mL','Orthostatic hypotension in autonomic failure','Pheochromocytoma or heavy stress: hypertension, palpitations'],
+'Insulin':['Fasting about 2–20 µIU/mL','Diabetes: high glucose, thirst, weight loss','Insulin resistance (weight gain) or insulinoma (low-glucose episodes)'],
+'Glucagon':['Fasting about 50–150 pg/mL','Poor recovery from low glucose','Glucagonoma: high glucose, weight loss, skin rash'],
+'Testosterone':['Men 300–1,000 ng/dL; women 15–70 ng/dL','Men: low libido, fatigue, muscle loss','Women: acne, hirsutism, irregular periods. Men on supplements: thick blood, mood swings'],
+'Estradiol':['Women: follicular 30–120, mid-cycle 130–400, postmenopausal <30 pg/mL; men 10–40','Hot flashes, bone loss, vaginal dryness, absent periods','Breast tenderness, heavy bleeding; in men, breast enlargement'],
+'Progesterone':['Follicular <1 ng/mL; luteal 5–20 ng/mL','Irregular cycles, higher miscarriage risk','Normal in luteal phase and pregnancy; bloating, sleepiness'],
+'FSH':['Men 1.5–12 IU/L; women follicular 3–10; after menopause >25','Pituitary hypogonadism: infertility, absent puberty','Primary ovarian insufficiency, menopause, testicular failure'],
+'Leptin':['About 1–15 ng/mL in lean adults; rises with fat mass','Constant hunger, weak fertility (severe in leptin deficiency)','Leptin resistance in obesity: high leptin without appetite control'],
+'Adiponectin':['About 5–30 µg/mL (higher in women)','Insulin resistance, type 2 diabetes, fatty liver risk','Seen in lean states and heart failure; not a treatment target'],
+'Ghrelin':['Assay-dependent; no clinical range','Reduced hunger, as after some gastric surgery','Strong hunger; raised in Prader–Willi syndrome'],
+'GLP-1':['Assay-dependent; no clinical range','Weaker insulin response after meals','Fullness, nausea; drugs that mimic it treat diabetes and obesity'],
+'Serotonin':['Serum roughly 50–200 ng/mL, lab-dependent','Linked to low mood and anxiety, but blood levels do not diagnose either','Carcinoid syndrome (flushing, diarrhea) or serotonin syndrome from drugs'],
+'CCK':['No routine range','Weaker gallbladder response to fat','No recognized syndrome'],
+'PYY':['No routine range','Smaller post-meal fullness signal','Fullness; rises after gastric bypass'],
+'Renin':['0.5–4 ng/mL/h; depends on posture and salt intake','Low-renin hypertension, e.g. primary aldosteronism','Renal artery stenosis, dehydration, heart failure'],
+'Erythropoietin':['4–24 mU/mL','Anemia of kidney disease','Appropriate in anemia or altitude; polycythemia if inappropriate'],
+'Calcitriol':['25–65 pg/mL','Rickets, osteomalacia, low calcium','High calcium, kidney stones'],
+'Osteocalcin':['11–46 ng/mL (varies)','Reduced bone formation, e.g. with glucocorticoids','High bone turnover: growth, osteoporosis, Paget disease'],
+'IGF-1':['Age-specific; about 100–300 ng/mL in young adults, lower with age','GH deficiency, malnutrition, liver disease','Acromegaly'],
+'SHBG':['Men 10–57; women 18–144 nmol/L','Insulin resistance, obesity, PCOS; raises free testosterone fraction','Hyperthyroidism, estrogen therapy; lowers free testosterone'],
+'ANP / BNP':['BNP <100 pg/mL','No clinical problem','Heart failure: breathlessness, fluid retention'],
+'Dopamine':['Plasma <30 pg/mL; rarely measured','Parkinson disease (in the brain): tremor, stiffness; raised prolactin','Excess signaling linked to psychosis and agitation'],
+'BDNF':['Research use only','Lower levels reported in depression, not diagnostic','Rises with exercise; no clinical excess syndrome']};
+const hk=o=>o.n.split(' (')[0];
+const NEWR={'Cortisol':'Adults, serum: about 8 a.m. 7–25 µg/dL; about 4 p.m. 2–14 µg/dL. Estrogen raises total cortisol','TSH':'Adults (20 y and over): 0.3–4.2 mIU/L. Higher in children; pregnancy uses trimester-specific limits','Free T4':'Adults: 0.9–1.7 ng/dL','Testosterone':'Men 19–39 y, non-obese (harmonized): 264–916 ng/dL. Women: about 13–71 ng/dL at 20–30 y, lower later (4–50 at 41–60 y)','LH':'Men: 1.3–9.6 IU/L. Women: follicular 1.9–14.6, mid-cycle 12.2–118.0, luteal 0.7–12.9, postmenopausal 5.3–65.4 IU/L','FSH':'Men: 1.2–15.8 IU/L. Women: follicular 2.9–14.6, mid-cycle 4.7–23.2, luteal 1.4–8.9, postmenopausal 16.0–157.0 IU/L','Estradiol':'Men: 10–40 pg/mL. Premenopausal women: 15–350 pg/mL, varying widely across the cycle. Postmenopausal women: under 10 pg/mL','Prolactin':'Adults: men 4.0–15.2 ng/mL; women 4.8–23.3 ng/mL','Parathyroid hormone':'Adults: 15–65 pg/mL','Insulin':'Fasting (8 h): 2.6–24.9 µIU/mL','Aldosterone':'Adults, morning, upright, normal sodium intake: up to 21 ng/dL. Supine values average 50% lower; late-day values up to 30% lower'};
+Object.assign(NEWR,{'ACTH':'Adults, morning draw (7–10 a.m.): 7.2–63 pg/mL. No established afternoon range','Free T3':'Adults (19 y and over): 2.0–4.4 pg/mL','Progesterone':'Women: follicular up to 0.89 ng/mL; ovulation up to 12; luteal 1.8–24; postmenopausal up to 0.20. Pregnancy: first trimester 11–44, second 25–83, third 58–214 ng/mL','IGF-1':'Age- and sex-specific. Men: 21–25 y 115–355 ng/mL, 36–40 y 83–233. Women: 21–25 y 93–342, 36–40 y 69–227','Renin':'Adults, upright, normal sodium intake: 18–39 y from below 0.6 up to 4.3 ng/mL/h; 40 y and over up to 3.0. Higher when sodium-depleted'});
+INFO['Free T3'][1]='Not a sensitive sign of hypothyroidism; also falls in serious illness';
+Object.assign(NEWR,{'DHEA-S':'Men: 18–30 y 105–728 µg/dL, 31–40 y 57–522, 51–60 y 20–299, 71+ y 6.6–162. Women: 18–30 y 83–377, 31–40 y 45–295, 51–60 y 16–195, 71+ y 5.3–124','SHBG':'Men (18 y and over): 13.3–89.5 nmol/L. Women: 18.2–135.5 (18–46 y), 16.8–125.2 (postmenopausal). Higher in pregnancy','Growth hormone':'Adults, random: men 0.02–0.97 ng/mL; women 0.02–3.61. Single readings are of limited value because GH is pulsatile; diagnosis uses suppression (nadir below 0.3 ng/mL after glucose) and stimulation tests (peak above 4 ng/mL in adults)','Erythropoietin':'Serum: 2.6–18.5 mIU/mL. Morning sampling is preferred because of diurnal variation','Calcitriol':'16 y and over: men 18–64 pg/mL; women 18–78. Under 16 y: 24–86','Epinephrine':'Plasma: supine below 111 pg/mL; standing below 141','Norepinephrine':'Plasma: supine 70–750 pg/mL; standing 200–1,700','Dopamine':'Plasma: below 30 pg/mL, with no postural change'});
+Object.assign(NEWR,{'Calcitonin':'Adults (17 y and over): men up to 14.3 pg/mL; women up to 7.6. Men run higher because of a larger C-cell mass','Glucagon':'Fasting (8 h) plasma, age 1 y and over: up to 159 pg/mL, assay-dependent. Values above about 500 pg/mL suggest a glucagonoma','ANP / BNP':'BNP upper limits rise with age. Men: up to 35 pg/mL at 45 y or younger, 52 at 60 y, 67 at 70 y. Women: up to 64 at 45 y or younger, 93 at 60 y, 120 at 70 y. ANP is not routinely measured'});
+Object.assign(NEWR,{'Vasopressin':'Plasma: 0.0–4.7 pg/mL, interpreted against serum osmolality (below 2 pg/mL when osmolality is under 290 mOsm/kg; 2–12 when above)','Osteocalcin':'Adults over 17 y (N-MID assay): men 9–38 ng/mL; women 8–32. Much higher in children (47–142 ng/mL at 5–9 y). Assay-dependent','Leptin':'Depends strongly on BMI and sex (adults). BMI 22: men 0.7–5.3 ng/mL, women 3.3–18.0. BMI 25: men 1.1–9.6, women 5.1–28.0'});
+Object.keys(NEWR).forEach(k=>{INFO[k][0]=NEWR[k];});
+const MAYO='Mayo Clinic Laboratories test catalog, adult interval, checked 25 Nov 2026';
+const SRC={'Cortisol':MAYO,'TSH':MAYO,'Free T4':MAYO,'LH':MAYO,'FSH':MAYO,'Estradiol':MAYO,'Prolactin':MAYO,'Parathyroid hormone':MAYO,'Insulin':MAYO,'Aldosterone':MAYO,'Testosterone':'Men: Travison et al., J Clin Endocrinol Metab 2017, doi:10.1210/jc.2016-2935. Women: Labcorp reference table'};
+Object.assign(SRC,{'ACTH':MAYO,'Free T3':MAYO,'Progesterone':MAYO,'Renin':MAYO,'IGF-1':'Mayo Clinic Laboratories, using intervals from Bidlingmaier et al., J Clin Endocrinol Metab 2014;99:1712–21'});
+Object.assign(SRC,{'DHEA-S':MAYO,'SHBG':MAYO,'Growth hormone':MAYO,'Erythropoietin':MAYO,'Calcitriol':MAYO,'Epinephrine':MAYO,'Norepinephrine':MAYO,'Dopamine':MAYO});
+Object.assign(SRC,{'Calcitonin':MAYO,'ANP / BNP':MAYO,'Glucagon':'Mayo Clinic Laboratories test catalog (effective June 2025); glucagonoma threshold from Labcorp'});
+Object.assign(SRC,{'Vasopressin':'Labcorp ADH reference interval; osmolality-based interpretation from a clinical reference','Osteocalcin':'Quest Diagnostics N-MID osteocalcin intervals (assay-dependent)','Leptin':'Labcorp BMI- and sex-specific intervals (Blum and Juul, 1997)'});
+INFO['Prolactin'][1]='Rare; may occur when the pituitary is damaged, for example after surgery';
+const HSRC={'Cortisol':['Society for Endocrinology, You and Your Hormones','https://www.yourhormones.info/hormones/cortisol/'],'Growth hormone':['Society for Endocrinology, You and Your Hormones','https://www.yourhormones.info/hormones/growth-hormone/'],'Prolactin':['Society for Endocrinology, You and Your Hormones; Mayo Clinic, pituitary tumors','https://www.yourhormones.info/Hormones/Prolactin']};
+Object.assign(HSRC,{'TSH':['Society for Endocrinology, You and Your Hormones; Cleveland Clinic','https://www.yourhormones.info/hormones/thyroid-stimulating-hormone/'],'Insulin':['Society for Endocrinology, You and Your Hormones','https://www.yourhormones.info/hormones/insulin'],'Parathyroid hormone':['Society for Endocrinology, You and Your Hormones','https://www.yourhormones.info/hormones/parathyroid-hormone'],'Testosterone':['Society for Endocrinology, You and Your Hormones; Endocrine Society; Harvard Health','https://www.yourhormones.info/Hormones/Testosterone']});
+INFO['Insulin'][1]='Diabetes: high blood glucose (which can spill into urine), tiredness, weight loss';
+INFO['Insulin'][2]='Low blood glucose (hypoglycemia), for example from too much injected insulin. When insulin works poorly (resistance), type 2 diabetes can follow';
+INFO['Parathyroid hormone'][1]='Hypoparathyroidism (rare): low blood calcium';
+INFO['Parathyroid hormone'][2]='Hyperparathyroidism: high blood calcium, weaker bones, kidney stones';
+INFO['Testosterone'][1]='Fetal: incomplete masculinization. Puberty: slowed growth and delayed development. Adults: less energy, muscle and bone strength, erectile dysfunction, lower fertility';
+INFO['Testosterone'][2]='Children: early puberty. Women: excess body hair, acne, absent periods, deeper voice (PCOS is a common cause). Anabolic steroid use can thicken the blood and shut down natural production';
+Object.assign(HSRC,{'Aldosterone':['Society for Endocrinology, You and Your Hormones','https://www.yourhormones.info/hormones/aldosterone/'],'Epinephrine':['Endocrine Society, adrenal hormones','https://www.endocrine.org/patient-engagement/endocrine-library/hormones-and-endocrine-function/adrenal-hormones'],'Progesterone':['Society for Endocrinology, You and Your Hormones','https://www.yourhormones.info/hormones/progesterone/'],'LH':['Society for Endocrinology, You and Your Hormones','https://yourhormones.info/Hormones/Luteinising-hormone'],'FSH':['Society for Endocrinology, You and Your Hormones','https://www.yourhormones.info/Hormones/Follicle-stimulating-hormone']});
+INFO['Epinephrine'][1]='Rare; would limit the body’s response to stress';
+INFO['Epinephrine'][2]='Adrenal tumors: anxiety, weight loss, palpitations, rapid heartbeat, high blood pressure';
+INFO['Progesterone'][1]='Irregular and heavy menstrual bleeding; a drop in pregnancy can lead to miscarriage or early labour';
+INFO['Progesterone'][2]='No known serious medical consequences; levels rise naturally in pregnancy';
+INFO['LH'][1]='Infertility in both sexes; in women, no ovulation and irregular or absent periods';
+INFO['LH'][2]='Can signal infertility, ovarian or testicular failure (the pituitary raises LH to compensate), or PCOS';
+INFO['FSH'][1]='In women, incomplete puberty and poor ovarian function';
+INFO['FSH'][2]='Usually a sign of ovary or testis malfunction; rises naturally before menopause';
+INFO['Estradiol'][2]='Rare in women outside hormone treatment. In men: sexual dysfunction, lower fertility, less body hair, loss of muscle tone, breast enlargement';
+Object.assign(HSRC,{'ACTH':['Society for Endocrinology, You and Your Hormones; American Cancer Society','https://www.yourhormones.info/hormones/adrenocorticotropic-hormone/'],'Vasopressin':['American Cancer Society; Cleveland Clinic','https://www.cancer.org/cancer/pituitary-tumors'],'Oxytocin':['Cleveland Clinic, posterior pituitary','https://my.clevelandclinic.org/health/body/23150-posterior-pituitary'],'Leptin':['Society for Endocrinology, You and Your Hormones','https://www.yourhormones.info/hormones/leptin/']});
+INFO['ACTH'][2]='Cushing disease from a pituitary tumor: rapid weight gain, fat buildup, high blood pressure, diabetes. In primary adrenal failure, high ACTH can darken the skin';
+INFO['Vasopressin'][1]='Arginine vasopressin deficiency (diabetes insipidus): very large urine volumes and dehydration';
+INFO['Vasopressin'][2]='SIADH: water retention and low blood sodium';
+INFO['Oxytocin'][1]='Rare; weaker uterine contractions and milk ejection';
+INFO['Oxytocin'][2]='Very rare (oxytocin toxicity)';
+INFO['Leptin'][1]='Congenital leptin deficiency is extremely rare. Leptin also falls during weight loss, which raises appetite';
+Object.assign(HSRC,{'Ghrelin':['Society for Endocrinology, You and Your Hormones','https://yourhormones.info/hormones/Ghrelin'],'Estradiol':['Society for Endocrinology, You and Your Hormones','https://www.yourhormones.info/hormones/oestradiol/'],'Glucagon':['Society for Endocrinology, You and Your Hormones','https://www.yourhormones.info/hormones/glucagon/'],'Melatonin':['Society for Endocrinology, You and Your Hormones; Cleveland Clinic','https://www.yourhormones.info/hormones/Melatonin/'],'Free T4':['Society for Endocrinology, You and Your Hormones','https://www.yourhormones.info/Hormones/Thyroxine']});
+INFO['Ghrelin'][1]='Reduced hunger; levels are lower after gastric bypass surgery';
+INFO['Ghrelin'][2]='Strong hunger. Rises after dieting, in Prader–Willi syndrome, cachexia and anorexia nervosa';
+H.find(o=>o.n==='Ghrelin').note='Fasting ghrelin rises before meals and overnight, and falls after eating. Levels are lower in people with higher body weight and rise after dieting. Age and sex differences are assumptions.';
+INFO['Estradiol'][1]='Menopause symptoms (hot flushes, night sweats, vaginal dryness, mood swings), bone loss and osteoporosis, delayed puberty, and absent or disrupted periods';
+INFO['Estradiol'][2]='Rare in women outside hormone treatment. In men, liver disease or obesity can raise it: sexual dysfunction, lower fertility, less body hair, loss of muscle tone, breast enlargement';
+INFO['Glucagon'][1]='Very rare, in babies: severely low blood glucose';
+INFO['Glucagon'][2]='Glucagonoma (a rare pancreatic tumor): diabetes, weight loss, venous clots, a characteristic skin rash';
+INFO['Melatonin'][1]='Not essential for human sleep, but sleep is better while it is secreted. Production falls with age, and sleep disturbance can be a sign';
+INFO['Melatonin'][2]='Natural variation between people is large and not linked to health problems. Higher supplement doses can reset rhythms, cause sleepiness and lower core body temperature';
+Object.assign(HSRC,{'Free T3':['Society for Endocrinology, You and Your Hormones; Mayo Clinic Laboratories test note','https://yourhormones.info/hormones/triiodothyronine'],'Calcitonin':['Society for Endocrinology, You and Your Hormones','https://yourhormones.info/hormones/calcitonin'],'Erythropoietin':['Society for Endocrinology, You and Your Hormones','https://www.yourhormones.info/Hormones/Erythropoietin']});
+INFO['Free T3'][1]='Hypothyroidism (too little thyroid hormone). T3 alone is a poor test for it, and it also falls in serious illness';
+INFO['Free T3'][2]='Thyrotoxicosis (too much thyroid hormone): weight loss, feeling hot, palpitations, anxiety';
+INFO['Calcitonin'][1]='No clinical effect; PTH matters far more for blood calcium';
+INFO['Calcitonin'][2]='No direct harm. Raised in medullary thyroid cancer as a consequence, not a cause';
+INFO['Erythropoietin'][2]='Chronic low oxygen or rare erythropoietin-making tumors, causing too many red blood cells (polycythemia). Raised in EPO doping';
+Object.assign(HSRC,{'Renin':['MedlinePlus (US National Library of Medicine)','https://medlineplus.gov/ency/article/003698.htm'],'IGF-1':['MedlinePlus (US National Library of Medicine)','https://medlineplus.gov/lab-tests/igf-1-insulin-like-growth-factor-1-test'],'DHEA-S':['MedlinePlus (US National Library of Medicine)','https://medlineplus.gov/lab-tests/dhea-sulfate-test/']});
+INFO['Renin'][1]='Excess aldosterone (primary aldosteronism), salt-sensitive high blood pressure, or a high-salt diet';
+INFO['Renin'][2]='Low blood volume or pressure (dehydration, bleeding, low-salt diet), heart failure, narrowed kidney arteries, adrenal insufficiency, cirrhosis';
+INFO['IGF-1'][1]='Children: growth hormone deficiency or insensitivity. Adults: often a normal age-related decline, or other conditions';
+INFO['IGF-1'][2]='Gigantism in children; acromegaly in adults';
+INFO['DHEA-S'][1]='Adrenal insufficiency (Addison disease), hypopituitarism or glucocorticoid medicines; also a normal decline with age';
+INFO['DHEA-S'][2]='Congenital adrenal hyperplasia, adrenal tumors, PCOS in women under 50, early puberty; rarely an ovarian tumor';
+Object.assign(HSRC,{'Norepinephrine':['MedlinePlus (US National Library of Medicine)','https://medlineplus.gov/lab-tests/catecholamine-tests'],'ANP / BNP':['MedlinePlus (US National Library of Medicine), BNP test','https://medlineplus.gov/ency/article/007509.htm']});
+INFO['Norepinephrine'][1]='Low levels usually do not indicate a problem';
+INFO['Norepinephrine'][2]='Severe stress or acute anxiety, or rare tumors (pheochromocytoma, neuroblastoma, paraganglioma). Pheochromocytoma can cause high blood pressure, sweating, headaches, palpitations and tremor';
+INFO['ANP / BNP'][1]='BNP: a low level (under 100 pg/mL) is a sign that heart failure is unlikely';
+INFO['ANP / BNP'][2]='BNP: heart failure (the higher the level, the more likely and more severe). Also raised by kidney failure, pulmonary embolism, pulmonary hypertension, sepsis and lung disease';
+Object.assign(HSRC,{'Orexin-A':['ICSD-3 diagnostic criteria; Mignot et al., JAMA Neurology','https://jamanetwork.com/journals/jamaneurology/article-abstract/782942']});
+Object.assign(SRC,{'Orexin-A':'ICSD-3 diagnostic criteria; Mignot et al., Arch Neurol 2002 (JAMA Neurology)'});
+INFO['Orexin-A'][0]='CSF hypocretin-1: normal above 200 pg/mL; 110 or below supports narcolepsy type 1; 110–200 is an intermediate zone';
+INFO['Orexin-A'][1]='Narcolepsy type 1: daytime sleep attacks and cataplexy (sudden loss of muscle tone with emotion)';
+INFO['Orexin-A'][2]='No established clinical syndrome';
+INFO['Dopamine'][1]='Parkinson disease reflects loss of dopamine-producing brain cells, not a low blood level';
+INFO['Dopamine'][2]='Blood dopamine rises with stress and rare tumors (pheochromocytoma, neuroblastoma). Excess dopamine signaling in the brain is linked to psychosis';
+INFO['CRH'][1]='No established clinical syndrome from plasma CRH; the effect shows through ACTH and cortisol';
+INFO['CRH'][2]='Rare ectopic CRH-secreting tumors can drive excess ACTH and cortisol';
+INFO['Adiponectin'][1]='Associated in research with insulin resistance and type 2 diabetes; not used to diagnose either';
+INFO['Adiponectin'][2]='Not a treatment target; high levels occur in lean states and some chronic diseases';
+Object.assign(HSRC,{'SHBG':['Mayo Clinic Laboratories test catalog; MedlinePlus','https://medlineplus.gov/lab-tests/shbg-blood-test'],'Calcitriol':['Mayo Clinic Laboratories test catalog; Labcorp','https://www.mayocliniclabs.com/test-catalog/overview/8822/1-25-dihydroxyvitamin-d-serum'],'GLP-1':['Peer-reviewed studies of GLP-1 after gastric bypass (PMC5974695)','https://pmc.ncbi.nlm.nih.gov/articles/PMC5974695']});
+INFO['SHBG'][1]='Associated with insulin resistance and type 2 diabetes, obesity, hypothyroidism, PCOS and Cushing syndrome. More sex hormone is free, though free levels also depend on total hormone';
+INFO['SHBG'][2]='Hyperthyroidism, some liver conditions (hepatitis), pregnancy, HIV and some seizure medicines; less sex hormone is free';
+INFO['Calcitriol'][0]+='. Vitamin D status is judged by 25-hydroxyvitamin D, not calcitriol';
+INFO['Calcitriol'][1]='Chronic kidney failure, hypoparathyroidism, or hereditary vitamin D–dependent rickets';
+INFO['Calcitriol'][2]='Sarcoidosis and other granulomatous diseases, some lymphomas and other malignancies, primary hyperparathyroidism. Can raise blood calcium';
+INFO['GLP-1'][1]='No established deficiency syndrome; whether secretion is lower in type 2 diabetes is debated';
+INFO['GLP-1'][2]='After gastric bypass, after-meal GLP-1 rises sharply, increasing insulin and reducing appetite; in some people this contributes to low blood sugar after meals';
+Object.assign(HSRC,{'PYY':['Society for Endocrinology, You and Your Hormones','https://yourhormones.info/hormones/peptide-yy'],'CCK':['Society for Endocrinology, You and Your Hormones; Endocrine Society','https://yourhormones.info/hormones/cholecystokinin'],'CRH':['Society for Endocrinology, You and Your Hormones','https://www.yourhormones.info/hormones/corticotrophin-releasing-hormone']});
+INFO['PYY'][1]='Associated with increased appetite and food intake, but unlikely to be the main cause of obesity; inherited deficiency is extremely rare';
+INFO['PYY'][2]='Unusual; it rises after gastric bypass surgery';
+INFO['CCK'][1]='Lower-than-average levels are reported in very obese people, which may reduce fullness; more research is needed';
+INFO['CCK'][2]='No known cases of too much';
+INFO['CRH'][1]='Research links low CRH levels with Alzheimer’s disease';
+INFO['CRH'][2]='Can worsen inflammatory conditions (rheumatoid arthritis, psoriasis, ulcerative colitis, Crohn’s disease); raised by stress, infection and exercise';
+INFO['Serotonin'][2]='Carcinoid syndrome from serotonin-releasing tumors: flushing, diarrhea, wheezing, heart valve damage';
+const GAM='Gamble et al. 2014 (PMC4304769)',SLP='sleep-medicine textbook chapter (CDC stacks 212281)';
+const CSRC={'Cortisol':['Peak 07:00–08:00; lowest around midnight',GAM+'; '+SLP],'ACTH':['Peak 06:00–08:00; lowest around midnight','StatPearls, Physiology of the Adrenal Gland (NCBI NBK537260)'],'Testosterone':['Men: peak about 07:00',GAM],'Growth hormone':['Largest pulse shortly after sleep onset, in deep sleep; strongly sleep-dependent',SLP+'; Recent Prog Horm Res 1999 (PMID 10548874)'],'Prolactin':['Peak about 02:00 (larger amplitude in women); sleep-related rise',GAM+'; '+SLP],'TSH':['Peak 01:00–02:00 under normal sleep; an earlier evening rise is clock-driven and sleep lowers it',GAM+' (Table 1, citing Russell et al. 2008); '+SLP],'Aldosterone':['Early-morning rise (renin–angiotensin–aldosterone system)',GAM],'Renin':['Strongly sleep-dependent; rises during sleep','Recent Prog Horm Res 1999 (PMID 10548874); '+GAM],'Ghrelin':['Nocturnal peak 02:00–04:30 when fed; about 13:00 when fasted',GAM],'Leptin':['Nocturnal peak, midday trough; mostly meal-driven','Sinha 1996; Schoeller 1997; Saad 1998'],'Insulin':['Morning β-cell responsiveness; evening decline','Morris et al. 2015; Qian et al. 2018']};
+function cline(o){const c=CSRC[hk(o)];return c?'<br><span style="color:#1d9e75">● Curve timing checked:</span> '+esc(c[0])+' ('+esc(c[1])+'). Age and sex differences are illustrative.':'<br><span style="color:#d96c3b">● Curve timing not yet verified.</span> Age and sex differences are illustrative.';}
+H.find(o=>o.n==='TSH').h=[1,1.5,1.5,1.5];
+H.find(o=>o.n==='Free T3').h=3;
+H.find(o=>o.n==='Prolactin').h=2;
+H.find(o=>o.n==='Adiponectin').h=13;
+H.find(o=>o.n==='Vasopressin (ADH)').h=3;
+Object.assign(CSRC,{'Free T3':['Peak 02:30–03:30, delayed relative to TSH',GAM+' (citing Russell et al. 2008)'],'Adiponectin':['Peak 12:00–14:00',GAM+' (citing Gavrila et al. 2003; Scheer et al. 2010)'],'Vasopressin':['Peak in the middle of the night',GAM+' (citing Forsling et al.)'],'Melatonin':['Rises after lights-off, peaks around 03:00–04:00 and falls in the second half of the night; clock-driven','Clinical Pharmacology review 2013 (doi:10.2147/CPT.S41761); PMC12293921'],'Osteocalcin':['Peaks in the early morning with a nadir in the late afternoon; less pronounced than bone-resorption markers','Swanson et al. 2017 (PMC5859541)']});
+H.find(o=>o.n==='Melatonin').h=[2.5,3.5,3.5,3];
+H.find(o=>o.n==='Testosterone').h=[7,7,7,7.5];
+const PSRC={'Parathyroid hormone':['Rhythm confirmed as endogenous and bimodal; the single-peak curve is a simplification and the peak time is not verified','The Parathyroid Hormone Circadian Rhythm Is Truly Endogenous, J Clin Endocrinol Metab 1997;82:281–286']};
+function cline(o){if(o.flat)return '';const k=hk(o),c=CSRC[k],p=PSRC[k];return c?'<br><span style="color:#1d9e75">● Curve timing checked:</span> '+esc(c[0])+' ('+esc(c[1])+'). Age and sex differences are illustrative.':p?'<br><span style="color:#d4a017">● Rhythm confirmed, timing simplified:</span> '+esc(p[0])+' ('+esc(p[1])+'). Age and sex differences are illustrative.':'<br><span style="color:#d96c3b">● Curve timing not yet verified.</span> Age and sex differences are illustrative.';}
+H.find(o=>o.n==='TSH').note='Peaks around 01:00–02:00 under normal sleep. A clock-driven rise begins in the early evening and sleep then lowers it, so sources differ in emphasis. Blunting in older adults is an assumption.';
+function dl(name,rows){const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();a.remove();}
+function evCsv(){const rows=[['hormone','gland','has_24h_curve','range','range_source','if_low','if_high','health_source','curve_timing_status','curve_timing_statement','curve_timing_source','modelled_peak_hour_young_adult']];H.forEach(o=>{const k=hk(o),f=INFO[k]||['','',''],c=CSRC[k],p=PSRC[k];rows.push([o.n,o.g,o.flat?'no':'yes',f[0],SRC[k]||'not yet sourced',f[1],f[2],HSRC[k]?HSRC[k][0]:'not yet referenced',o.flat?'n/a':c?'checked':p?'rhythm confirmed, timing simplified':'not yet verified',o.flat?'':(c?c[0]:p?p[0]:''),o.flat?'':(c?c[1]:p?p[1]:''),o.flat?'':par(o,'F',1)[0]]);});dl('hormone_atlas_evidence_table.csv',rows);}
+function edCsv(){const rows=[['from','to','relation','status','source']];ED.forEach(e=>{const k=e[0]+'>'+e[1];rows.push([e[0],e[1],VERB[e[2]],EDSRC[k]?'sourced':'not yet referenced',EDSRC[k]||'']);});dl('hormone_atlas_map_links.csv',rows);}
+document.addEventListener('click',e=>{if(e.target.id==='evcsv')evCsv();if(e.target.id==='edcsv')edCsv();});
+function hline(o){const h=HSRC[hk(o)];return h?'<br><span style="color:#1d9e75">● Health effects checked:</span> '+esc(h[0])+'. <a href="'+h[1]+'" target="_blank" rel="noopener" style="color:var(--acc)">Learn more</a>':'<br><span style="color:#d96c3b">● Health effects not yet referenced:</span> general summary.';}
+function srcLine(o){const s=SRC[hk(o)];return s?'<span style="color:#1d9e75">● Range sourced:</span> '+esc(s)+'. Ranges vary by lab, assay, age and sex. Learning only, not medical advice.':'<span style="color:#d96c3b">● Not yet sourced:</span> this range is from general clinical knowledge. Verify before use. Learning only, not medical advice.';}
+H.forEach(o=>{if(!o.flat&&['Insulin','Erythropoietin'].includes(hk(o)))o.nosex=true;});
+const SYN={stress:'cortisol acth crh epinephrine norepinephrine',sleep:'melatonin orexin growth cortisol',hunger:'ghrelin leptin',appetite:'ghrelin leptin orexin glp-1 pyy cck','blood sugar':'insulin glucagon glp-1 cortisol',glucose:'insulin glucagon glp-1',diabetes:'insulin glucagon glp-1 adiponectin',thyroid:'tsh t3 t4 calcitonin',bone:'parathyroid osteocalcin calcitriol estradiol',calcium:'parathyroid calcitriol calcitonin',fertility:'lh fsh estradiol progesterone testosterone prolactin',pregnancy:'oxytocin prolactin progesterone estradiol',menopause:'estradiol fsh lh progesterone',puberty:'lh fsh testosterone estradiol growth',growth:'growth igf-1',mood:'serotonin dopamine cortisol bdnf','blood pressure':'aldosterone renin vasopressin norepinephrine anp',water:'vasopressin aldosterone',fluid:'vasopressin aldosterone',energy:'cortisol t3 insulin leptin',libido:'testosterone estradiol prolactin',milk:'prolactin oxytocin',anemia:'erythropoietin',kidney:'renin erythropoietin calcitriol'};
+const bl=o=>(o.n+' '+o.fn+' '+(INFO[hk(o)]||[]).join(' ')).toLowerCase();
+const synHit=(q,o)=>Object.keys(SYN).some(k=>q.indexOf(k)>=0&&SYN[k].split(' ').some(w=>o.n.toLowerCase().indexOf(w)>=0));
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function healthHTML(o){const f=INFO[hk(o)];if(!f)return '';
+ return '<div class="info3"><div class="mc"><small>Typical adult range</small><b>'+esc(f[0])+'</b></div><div class="mc"><small>If too low</small><b>'+esc(f[1])+'</b></div><div class="mc"><small>If too high</small><b>'+esc(f[2])+'</b></div></div><p class="note" style="margin:0">'+srcLine(o)+hline(o)+cline(o)+'</p><div class="lk"><input readonly value="'+esc(location.href)+'" aria-label="Link to this hormone"><button id="cp">Copy link</button></div>';}
+const NR=H.filter(x=>!x.flat).length;
+$('sub').textContent=NR+' rhythmic hormones + '+(H.length-NR)+' with no clear 24-h rhythm \u00b7 '+GL.length+' glands and organs \u00b7 4 age groups \u00b7 both sexes';
+const S={tab:'glands',hi:H.findIndex(x=>x.n==='Cortisol'),age:1,mode:'age',sex:'F'};
+const L=[];for(let i=0;i<=48;i++)L.push(i/2);
+const v=(x,i)=>Array.isArray(x)?x[i]:x;
+function par(o,s,i){const pk=v(s==='F'?o.pf:o.pm,i),r=v(s==='F'?(o.rf||o.r):(o.rm||o.r),i);return [v(o.h,i),pk,pk*r];}
+function curve(p,k){const mn=Math.exp(-2*k);return L.map(t=>{const vm=Math.exp(k*(Math.cos(2*Math.PI*(t-p[0])/24)-1));return p[2]+(p[1]-p[2])*((vm-mn)/(1-mn));});}
+function hh(h){const m=Math.round((((h%24)+24)%24)*60),a=Math.floor(m/60)%24,b=m%60;return (a<10?'0':'')+a+':'+(b<10?'0':'')+b;}
+function ymaxOf(o){let m=0;for(let i=0;i<4;i++){m=Math.max(m,par(o,'F',i)[1],par(o,'M',i)[1]);}return Math.ceil(m*1.12/10)*10;}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+
+function renderGlands(){
+ const q=$('q').value.trim().toLowerCase(),out=[];
+ GL.forEach(g=>{
+  const items=H.map((x,i)=>[x,i]).filter(a=>a[0].g===g[0]&&(!q||bl(a[0]).includes(q)||synHit(q,a[0])||g[0].toLowerCase().includes(q)));
+  if(!items.length)return;
+  out.push('<div class="gland"><h3>'+g[0]+'</h3><p>'+g[1]+'</p><div class="chips">'+items.map(a=>{
+   const x=a[0],c=EVC[x.ev];
+   return '<button class="chip" data-h="'+a[1]+'"><i class="dot" style="background:'+(x.flat?'transparent;border:1px dashed '+c:c)+'"></i>'+esc(x.n)+'</button>';
+  }).join('')+'</div></div>');
+ });
+ $('glands').innerHTML=out.join('')||'<p class="note">No match.</p>';
+}
+function drawChart(series,ymax,aria){
+ const W=360,Ht=230,ml=38,mr=10,mt=10,mb=26,pw=W-ml-mr,ph=Ht-mt-mb;
+ const X=t=>ml+t/24*pw,Y=y=>mt+ph*(1-y/ymax);
+ let s='<svg id="svg" viewBox="0 0 '+W+' '+Ht+'" width="100%" role="img" aria-label="'+esc(aria)+'" style="display:block;touch-action:pan-y">';
+ s+='<rect x="'+X(0)+'" y="'+mt+'" width="'+(X(6)-X(0))+'" height="'+ph+'" style="fill:var(--muted);opacity:.12"/><rect x="'+X(22)+'" y="'+mt+'" width="'+(X(24)-X(22))+'" height="'+ph+'" style="fill:var(--muted);opacity:.12"/>';
+ [0,.5,1].forEach(f=>{const y=ymax*f;s+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+Y(y)+'" y2="'+Y(y)+'" style="stroke:var(--line)"/><text x="'+(ml-5)+'" y="'+(Y(y)+4)+'" text-anchor="end" font-size="11" style="fill:var(--muted)">'+Math.round(y)+'</text>';});
+ [0,6,12,18,24].forEach(t=>{s+='<text x="'+X(t)+'" y="'+(Ht-8)+'" text-anchor="'+(t===24?'end':'middle')+'" font-size="11" style="fill:var(--muted)">'+(t<10?'0':'')+t+':00</text>';});
+ series.forEach(a=>{s+='<path d="'+a.pts.map((y,i)=>(i?'L':'M')+X(i/2).toFixed(1)+','+Y(y).toFixed(1)).join('')+'" fill="none" stroke="'+a.c+'" stroke-width="2.2"'+(a.dash?' stroke-dasharray="6 4"':'')+' stroke-linejoin="round"/>';});
+ s+='<line id="cur" y1="'+mt+'" y2="'+(mt+ph)+'" style="stroke:var(--fg);opacity:.5" visibility="hidden"/></svg>';
+ $('svgwrap').innerHTML=s;
+ const svg=$('svg');
+ function mv(e){const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W,t=Math.max(0,Math.min(24,(px-ml)/pw*24)),i=Math.round(t*2),cx=X(i/2),cur=$('cur');
+  cur.setAttribute('x1',cx);cur.setAttribute('x2',cx);cur.setAttribute('visibility','visible');
+  $('readout').textContent=hh(i/2)+'  \u00b7  '+series.map(a=>a.tag+' '+Math.round(a.pts[i])).join('  \u00b7  ');}
+ svg.addEventListener('pointermove',mv);svg.addEventListener('pointerdown',mv);
+}
+function renderChart(){
+ const o=H[S.hi];
+ $('sel').value=S.hi;
+ const info='<p class="note" style="margin:10px 0 6px"><b>'+o.g+'</b> \u00b7 '+esc(o.fn)+' <span class="badge" style="color:'+EVC[o.ev]+'">'+EVN[o.ev]+'</span></p>';
+ $('info').innerHTML=info+healthHTML(o);
+ if(o.flat){
+  $('ctl').hidden=true;$('chartbox').hidden=true;
+  $('note').textContent=o.note;$('hrefs').innerHTML='';return;
+ }
+ $('ctl').hidden=false;$('chartbox').hidden=false;
+ const cmp=S.mode==='cmp',ymax=ymaxOf(o);
+ [...$('mode').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.mode));
+ $('ages').hidden=cmp;$('sexes').hidden=!cmp;
+ [...$('ages').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===S.age));
+ [...$('sexes').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.sex===S.sex));
+ let series,lg,pt,pl;
+ if(!cmp){
+  const F=par(o,'F',S.age),M=par(o,'M',S.age);
+  series=o.nosex?[{pts:curve(F,o.k),c:'#6b6a65',tag:'Both'}]:[{pts:curve(F,o.k),c:'#eb6834',tag:'F'},{pts:curve(M,o.k),c:'#2a78d6',dash:1,tag:'M'}];
+  lg='<span><i class="ln" style="border-color:#eb6834"></i>Female</span><span><i class="ln" style="border-color:#2a78d6;border-top-style:dashed"></i>Male</span><span>Shaded = night</span>';
+  pt='F '+hh(F[0])+' \u00b7 M '+hh(M[0]);pl='F '+Math.round(F[1])+' \u00b7 M '+Math.round(M[1]);
+ }else{
+  series=[0,1,2,3].map(a=>({pts:curve(par(o,S.sex,a),o.k),c:ACOL[a],tag:AS[a][0]+AS[a][1]}));
+  lg=AS.map((n,a)=>'<span><i class="ln" style="border-color:'+ACOL[a]+'"></i>'+n+'</span>').join('')+'<span>'+(S.sex==='F'?'Female':'Male')+'</span>';
+  pt=AS.map((n,a)=>n+' '+hh(par(o,S.sex,a)[0])).join(' \u00b7 ');pl=AS.map((n,a)=>n+' '+Math.round(par(o,S.sex,a)[1])).join(' \u00b7 ');
+ }
+ $('lg').innerHTML=lg;$('pt').textContent=pt;$('pl').textContent=pl;
+ if(o.nosex&&!cmp){$('lg').innerHTML='<span><i class="ln" style="border-color:#6b6a65"></i>Both sexes (no sex-specific data found)</span><span>Shaded = night</span>';$('pt').textContent=hh(par(o,'F',S.age)[0]);$('pl').textContent=Math.round(par(o,'F',S.age)[1]);}
+ $('readout').textContent='Tap or drag on the chart to read values.';
+ drawChart(series,ymax,o.n+' over 24 hours');
+ $('note').textContent=o.note;
+ $('hrefs').innerHTML=o.refs.length?'<h2>Key references</h2><ol class="refs" style="list-style:none;padding:0">'+o.refs.map(i=>'<li>'+esc(REFS[i])+'</li>').join('')+'</ol>':'<p class="note">No primary sources were checked for this hormone in this app\u2019s literature check.</p>';
+}
+function renderClock(){
+ [...$('ages2').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===S.age));
+ const rows=H.map((x,i)=>[x,i]).filter(a=>!a[0].flat).map(a=>({x:a[0],i:a[1],f:par(a[0],'F',S.age)[0],m:par(a[0],'M',S.age)[0]})).sort((a,b)=>((a.f%24)+24)%24-((b.f%24)+24)%24);
+ $('clock').innerHTML=rows.map(r=>'<div class="row" tabindex="0" role="button" data-h="'+r.i+'"><span>'+esc(r.x.n)+'</span><div class="track"><i class="mk mkM" style="left:'+(((r.m%24)+24)%24/24*100)+'%"></i><i class="mk mkF" style="left:'+(((r.f%24)+24)%24/24*100)+'%"></i></div></div>').join('');
+}
+function show(tab){
+ S.tab=tab;
+ ['glands','chart','map','cycle','clock','about'].forEach(t=>{$('v-'+t).hidden=t!==tab;});
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
+ if(tab==='chart')renderChart();if(tab==='clock')renderClock();if(tab==='map')renderMap();if(tab==='cycle')renderCycle();
+ if(!S.keep)window.scrollTo(0,0);
+}
+function csv(){
+ const rows=['hormone,gland,age_group,sex,hour,level_pct_of_reference_peak'];
+ H.filter(x=>!x.flat).forEach(o=>{for(let a=0;a<4;a++){['F','M'].forEach(s=>{const c=curve(par(o,s,a),o.k);for(let i=0;i<=48;i+=2){rows.push('"'+o.n+'","'+o.g+'","'+AGES[a]+'",'+(s==='F'?'female':'male')+','+(i/2)+','+c[i].toFixed(1));}});}});
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}));a.download='circadian_hormone_curves.csv';document.body.appendChild(a);a.click();a.remove();
+}
+(function init(){
+ const sel=$('sel');
+ GL.forEach(g=>{const og=document.createElement('optgroup');og.label=g[0];H.forEach((x,i)=>{if(x.g===g[0]){const o=document.createElement('option');o.value=i;o.textContent=x.n+(x.flat?' (no clear rhythm)':'');og.appendChild(o);}});if(og.children.length)sel.appendChild(og);});
+ const ab=AGES.map((a,i)=>'<button data-a="'+i+'" aria-pressed="'+(i===S.age)+'">'+a+'</button>').join('');
+ $('ages').innerHTML=ab;$('ages2').innerHTML=ab;
+ $('refs').innerHTML=REFS.map(r=>'<li>'+esc(r)+'</li>').join('');
+ renderGlands();
+ document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.tab);});
+ $('q').addEventListener('input',renderGlands);
+ $('glands').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b){S.hi=+b.dataset.h;go('chart');}});
+ $('clock').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b){S.hi=+b.dataset.h;go('chart');}});
+ sel.addEventListener('change',()=>{S.hi=+sel.value;go('chart');});
+ $('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.mode=b.dataset.mode;renderChart();}});
+ $('ages').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.age=+b.dataset.a;renderChart();}});
+ $('ages2').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.age=+b.dataset.a;renderClock();}});
+ $('sexes').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.sex=b.dataset.sex;renderChart();}});
+ $('csv').addEventListener('click',csv);
+})();
+
+function go(t){const h=t==='chart'?'hormone-'+slug(H[S.hi].n):t;if(location.hash==='#'+h)route();else location.hash=h;}
+function route(){const h=location.hash.slice(1);
+ if(h.indexOf('hormone-')===0){const i=H.findIndex(x=>slug(x.n)===h.slice(8));if(i>=0){S.hi=i;show('chart');return;}}
+ show(['glands','map','cycle','clock','about'].includes(h)?h:'glands');}
+window.addEventListener('hashchange',route);
+document.addEventListener('click',e=>{if(e.target.id==='cp'){const i=document.querySelector('.lk input');i.select();try{navigator.clipboard.writeText(i.value);e.target.textContent='Copied'}catch(x){e.target.textContent='Select and copy'}}});
+const SYS={Stress:'#eb6834',Salt:'#9a6fd1',Calcium:'#8a8984',Thyroid:'#1d9e75',Repro:'#d4537e',Growth:'#2a78d6',Glucose:'#d4a017',Sleep:'#5a6f9a'};
+const ND=[['CRH','CRH','Stress'],['ACTH','ACTH','Stress'],['Cortisol','Cort','Stress'],['Epinephrine','Epi','Stress'],['Norepinephrine','NE','Stress'],['Vasopressin','ADH','Stress'],['Renin','Renin','Salt'],['Aldosterone','Aldo','Salt'],['Parathyroid hormone','PTH','Calcium'],['Calcitriol','VitD','Calcium'],['Osteocalcin','OCN','Calcium'],['TSH','TSH','Thyroid'],['Free T3','T3','Thyroid'],['LH','LH','Repro'],['Testosterone','Testo','Repro'],['Estradiol','E2','Repro'],['Prolactin','PRL','Repro'],['Dopamine','DA','Repro'],['Oxytocin','Oxy','Repro'],['Growth hormone','GH','Growth'],['IGF-1','IGF1','Growth'],['Ghrelin','Ghr','Growth'],['Leptin','Lep','Growth'],['Adiponectin','Adipo','Growth'],['Orexin-A','Orx','Growth'],['Insulin','Ins','Glucose'],['Glucagon','Gcg','Glucose'],['GLP-1','GLP1','Glucose'],['Melatonin','Mel','Sleep'],['Serotonin','5HT','Sleep']];
+const ED=[['CRH','ACTH',1],['ACTH','Cortisol',1],['Cortisol','CRH',-1],['Cortisol','ACTH',-1],['Vasopressin','ACTH',1],['Cortisol','Epinephrine',1],['Epinephrine','Glucagon',1],['Epinephrine','Insulin',-1],['Norepinephrine','Renin',1],['Renin','Aldosterone',1],['Aldosterone','Renin',-1],['Parathyroid hormone','Calcitriol',1],['Calcitriol','Parathyroid hormone',-1],['Parathyroid hormone','Osteocalcin',1],['TSH','Free T3',1],['Free T3','TSH',-1],['Cortisol','TSH',-1],['LH','Testosterone',1],['LH','Estradiol',1],['Testosterone','LH',-1],['Estradiol','LH',-1],['Dopamine','Prolactin',-1],['Prolactin','LH',-1],['Oxytocin','Cortisol',-1],['Growth hormone','IGF-1',1],['IGF-1','Growth hormone',-1],['Ghrelin','Growth hormone',1],['Ghrelin','Orexin-A',1],['Leptin','Orexin-A',-1],['Leptin','Ghrelin',-1],['Insulin','Leptin',1],['Adiponectin','Insulin',2],['Insulin','Glucagon',-1],['Glucagon','Insulin',1],['GLP-1','Insulin',1],['GLP-1','Glucagon',-1],['Growth hormone','Insulin',-1],['Cortisol','Insulin',-1],['Serotonin','Melatonin',1]];
+const _hpa='StatPearls, HPA axis (NCBI NBK537260); Healio',_glu='Physiology reviews: PMC11046332, PMC8375443, PMC3005043',_ctr='J Intern Med Suppl 1991 (PMID 2043222); UCSF Diabetes Teaching Center',_gh='PMC3696842 (GH/IGF axis); PMC2925380 (ghrelin)',_syn='Society for Endocrinology, You and Your Hormones',_lh='Society for Endocrinology, LH page (feedback inferred from the compensatory LH rise in gonadal failure)';
+const EDSRC={'CRH>ACTH':_hpa,'ACTH>Cortisol':_hpa,'Cortisol>CRH':_hpa,'Cortisol>ACTH':_hpa,'Vasopressin>ACTH':'Critical Care 2004;8:122 (vasopressin weakly stimulates ACTH and strongly promotes CRH action)','TSH>Free T3':_syn+' (TSH page)','Free T3>TSH':_syn+' (TSH page)','Dopamine>Prolactin':_syn+' (prolactin page)','LH>Testosterone':_lh,'LH>Estradiol':_lh,'Testosterone>LH':_lh,'Estradiol>LH':_lh,'Growth hormone>IGF-1':_gh,'IGF-1>Growth hormone':_gh,'Ghrelin>Growth hormone':_gh,'Ghrelin>Orexin-A':'PMC7962960 (ghrelin excites orexin neurons)','Leptin>Ghrelin':'PMC4005944 (competitive interaction of leptin and ghrelin)','Insulin>Glucagon':_glu,'Glucagon>Insulin':_glu,'GLP-1>Insulin':_glu,'GLP-1>Glucagon':_glu,'Cortisol>Insulin':_ctr,'Growth hormone>Insulin':_ctr,'Epinephrine>Insulin':_ctr,'Epinephrine>Glucagon':'PMC3005043 (autonomic activation stimulates glucagon)','Renin>Aldosterone':'Cardiovascular Physiology Concepts (via angiotensin II)','Norepinephrine>Renin':'Cardiovascular Physiology Concepts (sympathetic beta-1 stimulation)','Parathyroid hormone>Calcitriol':'Vaidya et al., PMC4769794 (PTH promotes 1-alpha-hydroxylation)'};
+const VERB={1:'stimulates','-1':'inhibits or opposes',2:'improves the effect of'};
+function renderMap(){
+ const W=360,Hh=390,cx=180,cy=195,R=122,pos={};
+ ND.forEach((n,i)=>{const a=-Math.PI/2+i/ND.length*2*Math.PI;pos[n[0]]={x:cx+R*Math.cos(a),y:cy+R*Math.sin(a),a,n};});
+ const sel=S.node;
+ let s='<svg viewBox="0 0 '+W+' '+Hh+'" width="100%" role="img" aria-label="Hormone interaction map" style="display:block"><defs>'+[['n','#8a8984'],['g','#1d9e75'],['r','#d96c3b']].map(m=>'<marker id="m'+m[0]+'" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L8,4L0,8z" fill="'+m[1]+'"/></marker>').join('')+'</defs>';
+ ED.forEach(e=>{const a=pos[e[0]],b=pos[e[1]],on=sel&&(e[0]===sel||e[1]===sel);const col=!on?'n':e[2]<0?'r':'g';
+  const mx=(a.x+b.x)/2*.7+cx*.3,my=(a.y+b.y)/2*.7+cy*.3;
+  s+='<path d="M'+a.x.toFixed(1)+','+a.y.toFixed(1)+' Q'+mx.toFixed(1)+','+my.toFixed(1)+' '+b.x.toFixed(1)+','+b.y.toFixed(1)+'" fill="none" stroke="'+({n:'#8a8984',g:'#1d9e75',r:'#d96c3b'})[col]+'" stroke-width="'+(on?1.8:1)+'" opacity="'+(sel?(on?1:.07):.32)+'"'+(e[2]<0?' stroke-dasharray="4 3"':'')+' marker-end="url(#m'+col+')"/>';});
+ ND.forEach(n=>{const p=pos[n[0]],lx=cx+(R+13)*Math.cos(p.a),ly=cy+(R+13)*Math.sin(p.a),c=Math.cos(p.a),an=c>.25?'start':c<-.25?'end':'middle';
+  s+='<g class="nd" data-k="'+n[0]+'" tabindex="0" role="button" aria-label="'+n[0]+'"><circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+(sel===n[0]?8:6)+'" fill="'+SYS[n[2]]+'" stroke="var(--fg)" stroke-width="'+(sel===n[0]?2:0)+'"/><circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="14" fill="transparent"/><text x="'+lx.toFixed(1)+'" y="'+(ly+4).toFixed(1)+'" text-anchor="'+an+'" font-size="10" style="fill:var(--fg)">'+n[1]+'</text></g>';});
+ s+='</svg><div class="legend">'+Object.keys(SYS).map(k=>'<span><i class="dot" style="background:'+SYS[k]+'"></i>'+k+'</span>').join('')+'</div>';
+ $('mapwrap').innerHTML=s;
+ if(!sel){$('mapd').innerHTML='Select a hormone on the ring.';return;}
+ const hi=H.findIndex(x=>hk(x)===sel||x.n===sel),nm=hi>=0?H[hi].n:sel;
+ const out=ED.filter(e=>e[0]===sel),inn=ED.filter(e=>e[1]===sel);
+ let d='<p><b>'+esc(nm)+'</b></p>';
+ [1,2,-1].forEach(t=>{const l=out.filter(e=>e[2]===t).map(e=>e[1]);if(l.length)d+='<p>'+VERB[t]+': '+l.map(esc).join(', ')+'</p>';});
+ const si=inn.filter(e=>e[2]>0).map(e=>e[0]),ih=inn.filter(e=>e[2]<0).map(e=>e[0]);
+ if(si.length)d+='<p>Raised by: '+si.map(esc).join(', ')+'</p>';if(ih.length)d+='<p>Held down by: '+ih.map(esc).join(', ')+'</p>';
+ const rel=out.concat(inn),ck=[],un=[];rel.forEach(e=>{const k=e[0]+'>'+e[1],s=EDSRC[k];if(s)ck.push('<li>'+esc(e[0])+' → '+esc(e[1])+': '+esc(s)+'</li>');else un.push('<li>'+esc(e[0])+' → '+esc(e[1])+'</li>');});
+ if(ck.length)d+='<p style="margin-top:8px"><span style="color:#1d9e75">● Sources checked</span></p><ul class="note" style="margin:2px 0 6px;padding-left:18px">'+ck.join('')+'</ul>';
+ if(un.length)d+='<p><span style="color:#d96c3b">● Not yet referenced</span></p><ul class="note" style="margin:2px 0 6px;padding-left:18px">'+un.join('')+'</ul>';
+ if(hi>=0)d+='<button data-open="'+hi+'" style="margin-top:6px">Open chart and health effects</button>';
+ $('mapd').innerHTML=d;}
+document.addEventListener('click',e=>{const n=e.target.closest('.nd');if(n){S.node=n.dataset.k===S.node?null:n.dataset.k;S.keep=1;renderMap();S.keep=0;}
+ const o=e.target.closest('[data-open]');if(o){S.hi=+o.dataset.open;go('chart');}});
+const CY={LH:{u:'IU/L',t:'LH pulses drive sex-steroid production. The mid-cycle surge triggers ovulation.',r:[['Men',1.3,9.6],['Women, follicular',1.9,14.6],['Women, mid-cycle',12.2,118],['Women, luteal',0.7,12.9],['After menopause',5.3,65.4]]},FSH:{u:'IU/L',t:'FSH recruits follicles early in the cycle. It rises sharply after menopause when ovarian feedback stops.',r:[['Men',1.2,15.8],['Women, follicular',2.9,14.6],['Women, mid-cycle',4.7,23.2],['Women, luteal',1.4,8.9],['After menopause',16,157]]},Progesterone:{u:'ng/mL',t:'Low until ovulation, then made by the corpus luteum to prepare the uterine lining. Pregnancy raises it far higher.',r:[['Women, follicular',0,0.89],['Women, ovulation',0,12],['Women, luteal',1.8,24],['After menopause',0,0.2]]},Estradiol:{u:'pg/mL',t:'Rises as the follicle grows and peaks before the LH surge; very low after menopause. Phase-specific intervals were not captured, so the premenopausal bar spans the whole cycle.',r:[['Men',10,40],['Women before menopause',15,350],['After menopause',0,10]]}};
+let cyK='LH';
+function renderCycle(){const d=CY[cyK],mx=Math.max.apply(null,d.r.map(r=>r[2]));
+ $('cyb').innerHTML=Object.keys(CY).map(k=>'<button data-cy="'+k+'" aria-pressed="'+(k===cyK)+'">'+k+'</button>').join('');
+ $('cyr').innerHTML=d.r.map(r=>'<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><span>'+r[0]+'</span><span>'+(r[1]===0?'up to '+r[2]:r[1]+'–'+r[2])+' '+d.u+'</span></div><div class="track" style="background:var(--card);height:14px"><i style="position:absolute;top:0;bottom:0;border-radius:4px;background:'+(r[0].indexOf('Men')===0?'#2a78d6':r[0].indexOf('After')===0?'#8a8984':'#eb6834')+';left:'+(r[1]/mx*100)+'%;width:'+Math.max((r[2]-r[1])/mx*100,1.5)+'%"></i></div></div>').join('');
+ $('cyt').textContent=d.t;}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cy]');if(b){cyK=b.dataset.cy;renderCycle();}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.nd,.row')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
+route();
+</script>
+</body>
+</html>
